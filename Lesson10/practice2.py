@@ -58,12 +58,59 @@ print('Kết quả sau khi gộp hai dictionary:', merge_dicts(A, B))
 
 # Bài Tập 4: Tìm Key Có Giá Trị Lớn Nhất
 # Yêu cầu: Cho một dictionary có các cặp {key: value}. Viết chương trình để tìm key có giá trị lớn nhất.
+scores = {
+    'MA': 9,
+    'TH': 8.5,
+    'LK': 1,
+    'DA': 8,
+    'TL': 7.5
+}
+def find_max_key(dict:dict):
+    max_key = max(dict, key=dict.get)
+    return max_key
+max_key = find_max_key(scores)
+print('Key with the highest value:', max_key)
 
 # Bài Tập 5: Sắp Xếp Dictionary Theo Giá Trị
 # Yêu cầu: Viết chương trình để sắp xếp một dictionary theo giá trị từ cao đến thấp.
+scores = {
+    'MA': 9,
+    'TH': 8.5,
+    'LK': 1,
+    'DA': 8,
+    'TL': 7.5
+}
+def sort_dict_by_value(dict:dict):
+    sorted_items = sorted(dict.items(), key=lambda item: item[1], reverse=True)
+    return sorted_items
+sorted_scores = sort_dict_by_value(scores)
+print('Dictionary sorted by value:', sorted_scores)
 
 # Bài Tập 6: Nhóm Các Phần Tử Theo Giá Trị
 # Yêu cầu: Viết chương trình để nhóm các phần tử của một dictionary dựa trên giá trị của chúng. Ví dụ, các phần tử có cùng giá trị sẽ được đưa vào một danh sách.
+data = {
+    'apple': 1,
+    'banana': 2,
+    'cherry': 2,
+    'date': 3,
+    'elderberry': 3
+}
+def group_by_value(dict:dict):
+    group = {}
+    for key, value in dict.items():
+        if value not in group:
+            group[value] = []
+        group[value].append(key)
+    return group
+grouped_data = group_by_value(data)
+print('Grouped by value:', grouped_data)
 
 # Bài Tập 7: Tạo Dictionary Từ Danh Sách
 # Yêu cầu: Viết chương trình tạo một dictionary từ hai danh sách: một danh sách chứa key và một danh sách chứa value tương ứng.
+keys = ['apple', 'banana', 'cherry']
+values = [1, 2, 3]
+def list_to_dict(keys, values):
+    # zip(): tạo ra các cặp key-value từ 2 danh sách
+    # dict(): chuyển các cặp key-value thành dictionary
+    return dict(zip(keys, values))
+print(list_to_dict(keys, values))
